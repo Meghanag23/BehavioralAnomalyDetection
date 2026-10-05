@@ -1,17 +1,11 @@
 import pandas as pd
 import numpy as np
-from datetime import datetime
 
 def load_casas(filepath):
-    rows = []
-    with open(filepath, 'r') as f:
-        for line in f:
-            parts = line.strip().split()
-            if len(parts) >= 4:
-                date, time, sensor, state = parts[0], parts[1], parts[2], parts[3]
-                timestamp = pd.to_datetime(f"{date} {time}")
-                rows.append({'timestamp': timestamp, 'sensor': sensor, 'state': state})
-    return pd.DataFrame(rows)
+    df = pd.read_csv(filepath, header=None, names=['date', 'time', 'sensor', 'state'])
+    df['timestamp'] = pd.to_datetime(df['date'] + ' ' + df['time'], format='mixed')
+    df = df.drop(columns=['date', 'time'])
+    return df
 
 def build_vocab(df):
     events = (df['sensor'] + '_' + df['state']).unique()
@@ -47,7 +41,7 @@ def create_sequences(df, seq_len=64):
     return sequences
 
 if __name__ == "__main__":
-    df = load_casas('data/aruba/data')
+    df = load_casas('data/aruba/aruba.csv')
     print(f"Loaded {len(df)} events")
     df = add_temporal_features(df)
     vocab = build_vocab(df)
