@@ -77,7 +77,7 @@ def inject_missing_contextual_event(sequence, vocab_size):
 def create_test_set(sequences, quiet_hours, vocab_size, test_ratio=0.20):
     # take 20% of sequences as the test set
     n_test = int(len(sequences) * test_ratio)
-    test_indices = random.sample(range(len(sequences)), n_test)
+    test_indices = sorted(random.sample(range(len(sequences)), n_test))
     test_sequences = [sequences[i] for i in test_indices]
     
     # split test set into 3 equal groups — one per anomaly type
@@ -122,7 +122,7 @@ def create_test_set(sequences, quiet_hours, vocab_size, test_ratio=0.20):
     print(f"  Type 3 missing_context   : {sum(1 for d in labeled_data if d['type']=='missing_context')}")
     print("=" * 55)
 
-    return labeled_data
+    return labeled_data, test_indices
 
 
 if __name__ == "__main__":
@@ -135,7 +135,7 @@ if __name__ == "__main__":
     quiet_hours = [1, 2, 3, 4]
     vocab_size  = len(vocab)
 
-    test_set = create_test_set(sequences, quiet_hours, vocab_size)
+    test_set, test_indices = create_test_set(sequences, quiet_hours, vocab_size)
 
     print(f"\nSample normal sequence label   : {test_set[0]['label']}")
     print(f"Sample anomaly sequence label  : {test_set[7008]['label']}")
@@ -144,3 +144,6 @@ if __name__ == "__main__":
     with open('data/processed/test_set.pkl', 'wb') as f:
         pickle.dump(test_set, f)
     print("Test set saved to data/processed/test_set.pkl")
+    with open('data/processed/test_indices.pkl', 'wb') as f:
+        pickle.dump(test_indices, f)
+    print("Test indices saved to data/processed/test_indices.pkl")
