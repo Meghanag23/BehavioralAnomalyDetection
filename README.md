@@ -1,6 +1,7 @@
 # Behavioral Anomaly Detection in Smart Homes
 
-MS thesis project: Meghana Reddy Gavinolla, University of Washington Bothell.
+MS thesis project: Meghana Reddy Gavinolla,
+University of Washington Bothell.
 
 Thesis: *Usable Physical Security for the Home: Behavioral Routine Modeling for Smart Home Behavioral Anomaly Detection Using LLM-Powered Anomaly Narration.*
 
